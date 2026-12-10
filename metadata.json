@@ -1,0 +1,6 @@
+{
+  "name": "Mangusta Restaurante",
+  "description": "Restaurante self-service de comida caseira em Fortaleza com feijoada e panelada às sextas e sábados, atendimento acolhedor e entrega rápida pelo WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

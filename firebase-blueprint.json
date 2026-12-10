@@ -1,0 +1,406 @@
+{
+  "entities": {
+    "DailyMenu": {
+      "title": "DailyMenu",
+      "description": "Configuração e status do cardápio diário do Mangusta Restaurante.",
+      "type": "object",
+      "properties": {
+        "dateKey": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "minLength": 10,
+          "maxLength": 10,
+          "description": "Data do cardápio no fuso de Fortaleza (YYYY-MM-DD)."
+        },
+        "isPublished": {
+          "type": "boolean",
+          "description": "Indica se o cardápio do dia já foi publicado para os clientes."
+        },
+        "deliveryOpenHour": {
+          "type": "integer",
+          "description": "Hora de abertura diária para pedidos de delivery (padrão 8)."
+        },
+        "deliveryFeePerKm": {
+          "type": "number",
+          "description": "Valor cobrado por km excedente acima de 2 km gratuitos, calculado a cada 100m."
+        },
+        "priceQuentinhaP": {
+          "type": "number",
+          "description": "Preço da Quentinha P em reais (0 oculta este tamanho)."
+        },
+        "priceQuentinhaM": {
+          "type": "number",
+          "description": "Preço da Quentinha M em reais (0 oculta este tamanho)."
+        },
+        "priceQuentinhaG": {
+          "type": "number",
+          "description": "Preço da Quentinha G em reais (0 oculta este tamanho)."
+        },
+        "pricePorcaoEspecial": {
+          "type": "number",
+          "description": "Preço da Porção Especial de Sexta/Sábado em reais (0 oculta este tamanho)."
+        },
+        "priceProteinaKg": {
+          "type": "number",
+          "description": "Preço por kg para compra somente da proteína em reais (0 oculta esta modalidade)."
+        },
+        "dailyNote": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Recado da cozinha para o dia."
+        },
+        "feijoadaActive": {
+          "type": "boolean",
+          "description": "Disponibilidade da feijoada no dia."
+        },
+        "paneladaActive": {
+          "type": "boolean",
+          "description": "Disponibilidade da panelada no dia."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID do administrador que atualizou o cardápio."
+        },
+        "updatedByName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Nome do responsável pela publicação."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp de criação do cardápio do dia."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp da última atualização."
+        }
+      },
+      "required": [
+        "dateKey",
+        "isPublished",
+        "deliveryOpenHour",
+        "dailyNote",
+        "feijoadaActive",
+        "paneladaActive",
+        "updatedByUid",
+        "updatedByName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyMenuItem": {
+      "title": "DailyMenuItem",
+      "description": "Item individual do cardápio diário dividido em proteínas, guarnições, saladas e frutas, bebidas e sobremesas.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "enum": ["proteinas", "guarnicoes", "saladas", "bebidas", "sobremesas"]
+        },
+        "preparation": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 220
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "price": {
+          "type": "number",
+          "description": "Preço unitário em reais (usado em bebidas, sobremesas e proteínas por kg)."
+        },
+        "sortOrder": {
+          "type": "integer"
+        },
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "category",
+        "preparation",
+        "description",
+        "available",
+        "sortOrder",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WeeklySpecialItem": {
+      "title": "WeeklySpecialItem",
+      "description": "Item individual de prato especial em um dia da semana (entra como opção de proteína).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 220
+        },
+        "active": {
+          "type": "boolean"
+        }
+      },
+      "required": ["id", "name", "description", "active"]
+    },
+    "WeeklySpecialDay": {
+      "title": "WeeklySpecialDay",
+      "description": "Pratos especiais configurados para um dia específico da semana.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 220
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "items": {
+          "type": "array",
+          "description": "Lista opcional de pratos especiais para o dia (máximo 10 itens)."
+        }
+      },
+      "required": ["name", "description", "active"]
+    },
+    "WeeklySpecialsConfig": {
+      "title": "WeeklySpecialsConfig",
+      "description": "Programação semanal do Especial do Dia para qualquer dia da semana.",
+      "type": "object",
+      "properties": {
+        "seg": { "$ref": "#/entities/WeeklySpecialDay" },
+        "ter": { "$ref": "#/entities/WeeklySpecialDay" },
+        "qua": { "$ref": "#/entities/WeeklySpecialDay" },
+        "qui": { "$ref": "#/entities/WeeklySpecialDay" },
+        "sex": { "$ref": "#/entities/WeeklySpecialDay" },
+        "sab": { "$ref": "#/entities/WeeklySpecialDay" },
+        "dom": { "$ref": "#/entities/WeeklySpecialDay" },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedByName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "seg",
+        "ter",
+        "qua",
+        "qui",
+        "sex",
+        "sab",
+        "dom",
+        "updatedByUid",
+        "updatedByName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DebugSettingsConfig": {
+      "title": "DebugSettingsConfig",
+      "description": "Configuração global do modo debug para testes sem bloqueios de horário ou publicação.",
+      "type": "object",
+      "properties": {
+        "enableDebugMode": {
+          "type": "boolean",
+          "description": "Ativa o modo debug para ignorar fechamento de horário e ocultar bloqueios durante testes."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedByName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "enableDebugMode",
+        "updatedByUid",
+        "updatedByName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Registro de administrador autorizado a publicar o cardápio diário.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        }
+      },
+      "required": ["role", "email"]
+    },
+    "AuthorizedUser": {
+      "title": "AuthorizedUser",
+      "description": "Usuário autorizado pela equipe via e-mail Google a gerenciar o cardápio e configurações.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "pattern": "^[a-z0-9._%+\\-]+@[a-z0-9.\\-]+\\.[a-z]{2,}$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "position": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Cargo ou função na equipe (ex: Gerente, Cozinha, Caixa)."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Indica se o acesso do usuário está ativo."
+        },
+        "addedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "addedByEmail": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedByEmail": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "email",
+        "name",
+        "position",
+        "role",
+        "active",
+        "addedByUid",
+        "addedByEmail",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/dailyMenus/{menuDate}": {
+      "schema": {
+        "$ref": "#/entities/DailyMenu"
+      },
+      "description": "Cardápio diário indexado por YYYY-MM-DD."
+    },
+    "/dailyMenus/{menuDate}/items/{itemId}": {
+      "schema": {
+        "$ref": "#/entities/DailyMenuItem"
+      },
+      "description": "Itens do cardápio diário por categoria."
+    },
+    "/settings/{configId}": {
+      "schema": {
+        "$ref": "#/entities/WeeklySpecialsConfig"
+      },
+      "description": "Configurações globais do restaurante (docIds: weeklySpecials, debugSettings)."
+    },
+    "/admins/{userId}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Lista de administradores autorizados por UID."
+    },
+    "/authorizedUsers/{emailId}": {
+      "schema": {
+        "$ref": "#/entities/AuthorizedUser"
+      },
+      "description": "Lista de usuários da equipe autorizados por e-mail Google em minúsculas."
+    }
+  }
+}
